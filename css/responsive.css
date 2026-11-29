@@ -1,0 +1,589 @@
+
+/* =================================
+   TABLETS
+================================= */
+
+@media (max-width: 768px) {
+
+    .welcome-screen {
+        padding: 55px 25px;
+    }
+
+    .top-label {
+        font-size: 9px;
+        letter-spacing: 3px;
+        gap: 10px;
+    }
+
+    .line {
+        width: 25px;
+    }
+
+    .heart-wrapper {
+        margin-top: 35px;
+    }
+
+    .welcome-message {
+        font-size: 13px;
+        max-width: 450px;
+    }
+
+    .special-message {
+        font-size: 19px;
+    }
+
+    .bottom-note {
+        margin-top: 40px;
+    }
+}
+
+/* =================================
+   MOBILE PHONES
+================================= */
+
+@media (max-width: 480px) {
+
+    .welcome-screen {
+        padding: 45px 20px;
+    }
+
+    .corner-decoration {
+        font-size: 22px;
+    }
+
+    .top-left {
+        top: 15px;
+        left: 15px;
+    }
+
+    .top-right {
+        top: 15px;
+        right: 15px;
+    }
+
+    .bottom-left {
+        bottom: 15px;
+        left: 15px;
+    }
+
+    .bottom-right {
+        bottom: 15px;
+        right: 15px;
+    }
+
+    .top-label {
+        font-size: 8px;
+        letter-spacing: 2px;
+        gap: 7px;
+    }
+
+    .line {
+        width: 18px;
+    }
+
+    .heart-wrapper {
+        width: 80px;
+        height: 80px;
+        margin: 30px auto 15px;
+    }
+
+    .heart {
+        font-size: 55px;
+    }
+
+    .heart-glow {
+        width: 70px;
+        height: 70px;
+    }
+
+    .intro-text {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .main-title {
+        font-size: clamp(52px, 15vw, 70px);
+    }
+
+    .golden-divider {
+        margin: 20px 0;
+    }
+
+    .golden-divider span {
+        width: 45px;
+    }
+
+    .couple-names {
+        font-size: 32px;
+    }
+
+    .welcome-message {
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    .special-message {
+        font-size: 18px;
+        line-height: 1.5;
+    }
+
+    .gift-button {
+        padding: 15px 24px;
+        font-size: 11px;
+    }
+
+    .bottom-note {
+        font-size: 8px;
+        letter-spacing: 2px;
+        margin-top: 35px;
+    }
+
+    .next-content h2 {
+        font-size: 45px;
+    }
+
+    .next-content p:not(.intro-text) {
+        font-size: 13px;
+    }
+}
+
+/* =================================
+   REDUCED MOTION ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+
+
+/* =================================
+   GIFT RESPONSIVENESS
+================================= */
+
+@media (max-width: 768px) {
+
+    .gift-screen {
+        padding: 45px 20px;
+    }
+
+    .gift-stage {
+        height: 250px;
+    }
+
+    .revealed-message {
+        padding: 25px 20px;
+    }
+
+    .message-body {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .gift-heading {
+        font-size: 43px;
+    }
+
+    .gift-description {
+        font-size: 12px;
+        padding: 0 10px;
+    }
+
+    .gift-stage {
+        height: 230px;
+    }
+
+    .gift-box {
+        transform: scale(0.85);
+    }
+
+    .gift-box:not(.opened) {
+        animation: giftFloatMobile 3s ease-in-out infinite;
+    }
+
+    .revealed-message {
+        padding: 22px 16px;
+    }
+
+    .revealed-message h3 {
+        font-size: 32px;
+    }
+
+    .message-body {
+        font-size: 17px;
+        line-height: 1.65;
+    }
+
+    .message-ending {
+        font-size: 23px;
+    }
+
+    .message-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .continue-button {
+        padding: 14px 20px;
+    }
+}
+
+@keyframes giftFloatMobile {
+    0%, 100% {
+        transform: scale(0.85) translateY(0);
+    }
+
+    50% {
+        transform: scale(0.85) translateY(-12px);
+    }
+}
+
+
+
+
+
+/* =================================
+   GIFT 2 RESPONSIVENESS
+================================= */
+
+@media (max-width: 480px) {
+
+    .envelope-stage {
+        height: 270px;
+    }
+
+    .envelope {
+        transform: scale(0.85);
+    }
+
+    .envelope.opened {
+        transform: scale(0.85);
+    }
+
+    .love-letter {
+        padding: 8px;
+    }
+
+    .letter-border {
+        padding: 22px 15px;
+    }
+
+    .letter-border h3 {
+        font-size: 31px;
+    }
+
+    .typed-message {
+        font-size: 17px;
+        line-height: 1.7;
+    }
+
+    .letter-signature {
+        font-size: 24px;
+    }
+
+    .letter-instruction {
+        font-size: 10px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .envelope {
+        transform: scale(0.75);
+    }
+
+    .envelope.opened {
+        transform: scale(0.75);
+    }
+
+    .letter-border {
+        padding: 18px 12px;
+    }
+
+    .typed-message {
+        font-size: 16px;
+    }
+
+}
+
+
+
+
+/* =================================
+   GIFT 3 - RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    .blessing-content {
+        padding: 55px 20px;
+    }
+
+    .blessing-card {
+        max-width: 450px;
+    }
+
+    .final-blessing {
+        padding: 25px 20px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .blessing-content {
+        padding: 45px 18px;
+    }
+
+    .blessing-heading {
+        font-size: 48px;
+    }
+
+    .blessing-intro {
+        font-size: 12px;
+    }
+
+    .blessing-heart-stage {
+        width: 150px;
+        height: 150px;
+    }
+
+    .blessing-heart-button {
+        width: 90px;
+        height: 90px;
+    }
+
+    .blessing-heart-icon {
+        font-size: 48px;
+    }
+
+    .blessing-instruction {
+        font-size: 10px;
+        line-height: 1.8;
+    }
+
+    .blessing-counter {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .blessing-text {
+        font-size: 21px;
+    }
+
+    .final-blessing {
+        padding: 23px 17px;
+    }
+
+    .final-blessing h3 {
+        font-size: 38px;
+    }
+
+    .final-blessing-message {
+        font-size: 17px;
+    }
+
+    .final-blessing-signature {
+        font-size: 24px;
+    }
+
+    .magic-butterfly {
+        font-size: 19px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .blessing-heart-button,
+    .heart-aura,
+    .magic-butterfly,
+    .blessing-star {
+        animation: none !important;
+    }
+
+}
+
+
+
+
+/* =================================
+   GIFT 4 - RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+
+    .memory-content {
+        padding: 40px 15px;
+    }
+
+    .memory-heading {
+        font-size: 48px;
+    }
+
+    .memory-album {
+        padding: 13px;
+    }
+
+    .memory-photo-wrapper {
+        height: 340px;
+    }
+
+    .memory-photo.rotate-photo {
+        width: 75%;
+        height: 125%;
+    }
+
+    .photo-caption h3 {
+        font-size: 30px;
+    }
+
+    .photo-caption p:last-child {
+        font-size: 16px;
+    }
+
+    .memory-finale {
+        padding: 24px 16px;
+    }
+
+    .memory-finale h3 {
+        font-size: 27px;
+    }
+
+    .countdown-number {
+        font-size: 65px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .memory-photo-wrapper {
+        height: 290px;
+    }
+
+    .memory-album {
+        padding: 9px;
+    }
+
+    .photo-caption h3 {
+        font-size: 26px;
+    }
+
+}
+
+
+
+/* =================================
+   GIFT 5 - RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+
+    .finale-opening {
+        padding: 65px 20px;
+    }
+
+    .finale-opening-heart {
+        font-size: 75px;
+    }
+
+    .finale-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .finale-opening-text {
+        font-size: 18px;
+    }
+
+    .final-memory {
+        padding: 45px 15px;
+    }
+
+    .final-title {
+        font-size: 43px;
+    }
+
+    .grand-photo-frame {
+        width: min(100%, 330px);
+        padding: 9px;
+    }
+
+    .grand-photo-inner img {
+        max-height: 500px;
+    }
+
+    .final-couple-names {
+        font-size: 42px;
+    }
+
+    .final-message-card {
+        padding: 27px 17px;
+    }
+
+    .final-message-heading {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .final-message-text {
+        font-size: 18px;
+        line-height: 1.75;
+    }
+
+    .anniversary-wish {
+        font-size: 40px;
+    }
+
+    .final-signature {
+        font-size: 17px;
+    }
+
+    .final-footer {
+        font-size: 8px;
+        line-height: 1.8;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .grand-photo-frame {
+        width: 95%;
+        padding: 7px;
+    }
+
+    .final-title {
+        font-size: 37px;
+    }
+
+    .final-message-text {
+        font-size: 17px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .final-memory .grand-photo-frame {
+        animation: none;
+    }
+
+    .finale-particle,
+    .finale-petal {
+        animation: none;
+    }
+
+}

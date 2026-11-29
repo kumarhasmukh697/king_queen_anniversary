@@ -1,0 +1,1953 @@
+
+/* =================================
+   GLOBAL STYLES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --burgundy: #21080f;
+    --dark-red: #3b0b19;
+    --gold: #d6ad63;
+    --light-gold: #f7df9c;
+    --cream: #fff1dc;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--burgundy);
+    color: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+/* =================================
+   BACKGROUND
+================================= */
+
+.background-glow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(135, 35, 57, 0.45),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #17050b,
+            #3b0b19,
+            #17050b
+        );
+}
+
+/* =================================
+   WELCOME SCREEN
+================================= */
+
+.welcome-screen {
+    position: relative;
+    z-index: 2;
+
+    min-height: 100vh;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 60px 20px;
+    text-align: center;
+
+    transition: opacity 0.8s ease,
+                transform 0.8s ease;
+}
+
+.welcome-content {
+    width: 100%;
+    max-width: 750px;
+    position: relative;
+    z-index: 3;
+}
+
+/* =================================
+   CORNER DECORATIONS
+================================= */
+
+.corner-decoration {
+    position: absolute;
+    color: var(--gold);
+    font-size: 35px;
+    opacity: 0.65;
+}
+
+.top-left {
+    top: 30px;
+    left: 35px;
+}
+
+.top-right {
+    top: 30px;
+    right: 35px;
+}
+
+.bottom-left {
+    bottom: 30px;
+    left: 35px;
+}
+
+.bottom-right {
+    bottom: 30px;
+    right: 35px;
+}
+
+/* =================================
+   TOP LABEL
+================================= */
+
+.top-label {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 5px;
+    font-weight: 500;
+}
+
+.line {
+    width: 45px;
+    height: 1px;
+    background: var(--gold);
+}
+
+/* =================================
+   HEART ANIMATION
+================================= */
+
+.heart-wrapper {
+    position: relative;
+
+    width: 100px;
+    height: 100px;
+
+    margin: 40px auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.heart {
+    font-size: 70px;
+    color: #e7a0a7;
+
+    text-shadow:
+        0 0 15px #e77b91,
+        0 0 35px #c12c50;
+
+    animation: heartbeat 2s infinite ease-in-out;
+}
+
+.heart-glow {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+
+    background: rgba(222, 93, 119, 0.2);
+    filter: blur(25px);
+
+    animation: glowPulse 2s infinite;
+}
+
+/* =================================
+   TYPOGRAPHY
+================================= */
+
+.intro-text {
+    color: var(--light-gold);
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.main-title {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(55px, 9vw, 95px);
+    line-height: 0.95;
+    font-weight: 500;
+
+    color: var(--cream);
+}
+
+.main-title span {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.15em;
+    color: var(--gold);
+}
+
+.golden-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    margin: 25px 0;
+    color: var(--gold);
+}
+
+.golden-divider span {
+    height: 1px;
+    width: 65px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold)
+    );
+}
+
+.golden-divider span:last-child {
+    transform: rotate(180deg);
+}
+
+.couple-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 6vw, 45px);
+    font-weight: 500;
+    color: var(--cream);
+}
+
+.couple-names span {
+    color: var(--gold);
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.3em;
+}
+
+/* =================================
+   MESSAGES
+================================= */
+
+.welcome-message {
+    max-width: 540px;
+    margin: 20px auto;
+
+    font-size: 14px;
+    line-height: 2;
+
+    color: rgba(255, 241, 220, 0.78);
+    font-weight: 300;
+}
+
+.special-message {
+    color: var(--light-gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 21px;
+
+    margin: 25px 0;
+}
+
+/* =================================
+   GIFT BUTTON
+================================= */
+
+.gift-button {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    padding: 17px 35px;
+
+    border: 1px solid var(--gold);
+    border-radius: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #d8b36e,
+        #f7e1a7,
+        #c59b50
+    );
+
+    color: #35101a;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 20px rgba(214, 173, 99, 0.2);
+
+    transition: all 0.3s ease;
+}
+
+.gift-button:hover {
+    transform: translateY(-5px) scale(1.03);
+
+    box-shadow:
+        0 0 30px rgba(214, 173, 99, 0.5);
+}
+
+.button-heart {
+    font-size: 17px;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.bottom-note {
+    margin-top: 55px;
+
+    font-size: 9px;
+    letter-spacing: 4px;
+
+    color: rgba(247, 223, 156, 0.6);
+}
+
+/* =================================
+   NEXT SCREEN
+================================= */
+
+.next-screen {
+    position: relative;
+    z-index: 3;
+
+    min-height: 100vh;
+    padding: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.next-content {
+    max-width: 600px;
+}
+
+.next-heart {
+    color: var(--gold);
+    font-size: 80px;
+    animation: heartbeat 2s infinite;
+}
+
+.next-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 8vw, 65px);
+    margin: 25px 0;
+}
+
+.next-content h2 span {
+    color: var(--gold);
+    font-family: 'Great Vibes', cursive;
+}
+
+.next-content p:not(.intro-text) {
+    line-height: 2;
+    color: rgba(255, 241, 220, 0.8);
+    margin-bottom: 30px;
+}
+
+/* =================================
+   UTILITIES
+================================= */
+
+.hidden {
+    display: none !important;
+}
+
+#particleCanvas {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+
+
+
+/* =================================
+   GIFT SCREEN
+================================= */
+
+.gift-screen {
+    position: relative;
+    z-index: 2;
+
+    min-height: 100vh;
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.gift-content {
+    width: 100%;
+    max-width: 700px;
+    animation: welcomeEntrance 1s ease both;
+}
+
+.gift-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(45px, 7vw, 65px);
+    font-weight: 500;
+    color: var(--gold);
+    margin: 25px 0 10px;
+}
+
+.gift-description {
+    max-width: 480px;
+    margin: 0 auto;
+
+    font-size: 13px;
+    line-height: 2;
+
+    color: rgba(255, 241, 220, 0.8);
+}
+
+/* =================================
+   GIFT BOX STAGE
+================================= */
+
+.gift-stage {
+    height: 280px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    perspective: 900px;
+}
+
+.gift-box {
+    position: relative;
+
+    width: 190px;
+    height: 150px;
+
+    cursor: pointer;
+
+    transform-style: preserve-3d;
+    animation: giftFloat 3s ease-in-out infinite;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Gift body */
+
+.gift-body {
+    position: absolute;
+    bottom: 0;
+
+    width: 190px;
+    height: 115px;
+
+    background: linear-gradient(
+        135deg,
+        #a91f3b,
+        #6d1028,
+        #a91f3b
+    );
+
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+
+    box-shadow:
+        inset 0 0 20px rgba(0,0,0,0.3),
+        0 15px 35px rgba(0,0,0,0.35);
+}
+
+/* Vertical ribbon */
+
+.box-ribbon {
+    position: absolute;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 32px;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #a77b37,
+        #ffe4a0,
+        #a77b37
+    );
+}
+
+/* Heart on the box */
+
+.box-front-decoration {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 24px;
+    color: var(--light-gold);
+
+    text-shadow: 0 0 12px var(--gold);
+}
+
+/* Gift lid */
+
+.gift-lid {
+    position: absolute;
+    z-index: 2;
+
+    top: 10px;
+    left: -8px;
+
+    width: 206px;
+    height: 43px;
+
+    background: linear-gradient(
+        135deg,
+        #d6a65e,
+        #f8dda0,
+        #a77b37
+    );
+
+    border: 2px solid #f5d58f;
+    border-radius: 5px;
+
+    transform-origin: left bottom;
+
+    transition: transform 1s ease;
+}
+
+/* Lid ribbon */
+
+.lid-ribbon {
+    position: absolute;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 32px;
+    height: 100%;
+
+    background: #a51d39;
+}
+
+/* Golden bow */
+
+.gift-bow {
+    position: absolute;
+
+    top: -25px;
+    left: 50%;
+
+    transform: translateX(-50%);
+}
+
+.gift-bow span {
+    position: absolute;
+
+    width: 35px;
+    height: 23px;
+
+    border: 5px solid var(--light-gold);
+    border-radius: 50% 50% 0 50%;
+}
+
+.gift-bow span:first-child {
+    right: 0;
+    transform: rotate(25deg);
+}
+
+.gift-bow span:last-child {
+    left: 0;
+    transform: rotate(65deg) scaleX(-1);
+}
+
+/* Shadow */
+
+.gift-shadow {
+    position: absolute;
+
+    width: 220px;
+    height: 25px;
+
+    bottom: -22px;
+    left: -15px;
+
+    border-radius: 50%;
+
+    background: rgba(0,0,0,0.4);
+    filter: blur(12px);
+}
+
+/* =================================
+   CLICK INSTRUCTION
+================================= */
+
+.click-instruction {
+    color: var(--light-gold);
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    animation: instructionGlow 2s infinite;
+}
+
+/* =================================
+   OPENED GIFT
+================================= */
+
+.gift-box.opened {
+    animation: none;
+}
+
+.gift-box.opened .gift-lid {
+    transform: translate(-15px, -100px) rotate(-25deg);
+}
+
+.gift-box.opened .gift-body {
+    box-shadow:
+        0 0 35px rgba(247, 223, 156, 0.45),
+        inset 0 0 20px rgba(0,0,0,0.3);
+}
+
+/* =================================
+   REVEALED MESSAGE
+================================= */
+
+.revealed-message {
+    max-width: 550px;
+    margin: 25px auto 0;
+
+    padding: 30px 25px;
+
+    border: 1px solid rgba(214, 173, 99, 0.5);
+    border-radius: 15px;
+
+    background: rgba(55, 10, 24, 0.75);
+
+    box-shadow: 0 0 35px rgba(214, 173, 99, 0.12);
+
+    animation: messageReveal 1.2s ease both;
+}
+
+.message-heart {
+    font-size: 35px;
+    color: #e7a0a7;
+
+    animation: heartbeat 2s infinite;
+}
+
+.message-label {
+    margin: 15px 0;
+
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.revealed-message h3 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 37px;
+    color: var(--light-gold);
+
+    margin: 15px 0;
+}
+
+.message-body {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 19px;
+    line-height: 1.7;
+
+    color: var(--cream);
+}
+
+.message-divider {
+    margin: 25px 0;
+
+    color: var(--gold);
+    font-size: 25px;
+}
+
+.message-ending {
+    font-family: 'Great Vibes', cursive;
+    font-size: 27px;
+    color: var(--light-gold);
+
+    margin-bottom: 25px;
+}
+
+.continue-button {
+    margin-top: 10px;
+}
+
+/* =================================
+   GIFT 2 PLACEHOLDER
+================================= */
+
+.next-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 7vw, 65px);
+    color: var(--cream);
+}
+
+.next-heading span {
+    display: block;
+    font-family: 'Great Vibes', cursive;
+    color: var(--gold);
+}
+
+.coming-soon {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+
+    color: var(--gold);
+    font-size: 18px;
+    letter-spacing: 5px;
+
+    margin: 40px 0;
+}
+
+
+
+
+/* =================================
+   GIFT 2 - ENVELOPE STAGE
+================================= */
+
+.letter-content {
+    width: 100%;
+    max-width: 750px;
+    margin: auto;
+    animation: welcomeEntrance 1s ease both;
+}
+
+.envelope-stage {
+    height: 310px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.envelope {
+    position: relative;
+    width: 290px;
+    height: 190px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+}
+
+/* Envelope back */
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        135deg,
+        #7b172e,
+        #420d1d
+    );
+
+    border: 2px solid var(--gold);
+    border-radius: 5px;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* Letter inside envelope */
+
+.letter-paper {
+    position: absolute;
+
+    width: 85%;
+    height: 160px;
+
+    left: 7.5%;
+    bottom: 5px;
+
+    z-index: 2;
+
+    background: #f4e5c5;
+    color: #5a2630;
+
+    padding: 20px 12px;
+    text-align: center;
+
+    border: 1px solid #c8a96b;
+
+    transition: transform 1.2s ease;
+}
+
+.letter-paper p {
+    font-family: 'Great Vibes', cursive;
+    font-size: 22px;
+    margin-top: 15px;
+}
+
+.letter-paper-decoration {
+    color: #aa8043;
+    font-size: 22px;
+}
+
+/* Envelope front */
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+
+    z-index: 3;
+
+    background: linear-gradient(
+        145deg,
+        #a72b43,
+        #70152c
+    );
+
+    clip-path: polygon(
+        0 0,
+        50% 58%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    border-bottom: 2px solid var(--gold);
+}
+
+/* Envelope flap */
+
+.envelope-flap {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 5;
+
+    background: linear-gradient(
+        135deg,
+        #d5a65e,
+        #f7df9c,
+        #ad793c
+    );
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 60%
+    );
+
+    transform-origin: top center;
+
+    transition: transform 0.8s ease;
+}
+
+/* Golden wax seal */
+
+.wax-seal {
+    position: absolute;
+
+    z-index: 6;
+
+    top: 83px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 48px;
+    height: 48px;
+
+    border: 2px solid #f4d58b;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #e5bd6e,
+        #a46b2e
+    );
+
+    color: #671329;
+    font-size: 22px;
+
+    box-shadow: 0 0 20px rgba(247, 223, 156, 0.45);
+
+    cursor: pointer;
+    transition: opacity 0.4s ease;
+}
+
+/* Opening animation */
+
+.envelope.opened .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.opened .wax-seal {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.envelope.opened .letter-paper {
+    transform: translateY(-120px);
+    z-index: 4;
+}
+
+/* Instruction */
+
+.letter-instruction {
+    font-size: 12px;
+    color: var(--light-gold);
+    letter-spacing: 1px;
+    animation: instructionGlow 2s infinite;
+}
+
+/* =================================
+   LOVE LETTER
+================================= */
+
+.love-letter {
+    width: 100%;
+    max-width: 560px;
+
+    margin: 15px auto 0;
+    padding: 12px;
+
+    background: #ead6ae;
+
+    border-radius: 5px;
+
+    box-shadow:
+        0 15px 45px rgba(0,0,0,0.4),
+        0 0 25px rgba(214, 173, 99, 0.2);
+
+    color: #4b2029;
+
+    animation: messageReveal 1s ease both;
+}
+
+.letter-border {
+    padding: 30px 24px;
+
+    border: 1px solid #ad854d;
+    text-align: center;
+}
+
+.letter-top-decoration {
+    color: #a77b37;
+    font-size: 22px;
+}
+
+.letter-small-title {
+    margin: 18px 0;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+
+    color: #99703e;
+}
+
+.letter-border h3 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 36px;
+    font-weight: 400;
+
+    color: #781c36;
+    margin-bottom: 20px;
+}
+
+.typed-message {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.8;
+
+    color: #4b2630;
+    text-align: left;
+
+    white-space: pre-wrap;
+}
+
+.letter-signature {
+    margin-top: 25px;
+
+    font-family: 'Great Vibes', cursive;
+    font-size: 27px;
+
+    line-height: 1.6;
+    color: #8c2541;
+}
+
+.letter-bottom-decoration {
+    color: #a77b37;
+    font-size: 30px;
+    margin-top: 20px;
+}
+
+.letter-continue {
+    margin-top: 25px;
+}
+
+/* =================================
+   TYPEWRITER CURSOR
+================================= */
+
+.typed-message.typing::after {
+    content: "|";
+    color: #9b6a36;
+    animation: cursorBlink 0.7s infinite;
+}
+
+@keyframes cursorBlink {
+    50% {
+        opacity: 0;
+    }
+}
+
+
+
+
+/* =================================
+   GIFT 3 - MAGICAL BLESSINGS
+================================= */
+
+.blessing-background {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(105, 41, 57, 0.65),
+            transparent 65%
+        ),
+        linear-gradient(
+            135deg,
+            #16060e,
+            #32101e,
+            #16060e
+        );
+}
+
+.blessing-content {
+    position: relative;
+    z-index: 4;
+
+    width: 100%;
+    max-width: 700px;
+
+    padding: 65px 20px;
+    text-align: center;
+
+    animation: welcomeEntrance 1.2s ease both;
+}
+
+.blessing-heading {
+    margin: 25px 0 15px;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 8vw, 75px);
+
+    font-weight: 500;
+    color: var(--cream);
+}
+
+.blessing-heading span {
+    display: block;
+
+    font-family: 'Great Vibes', cursive;
+    color: var(--gold);
+    font-size: 1.15em;
+}
+
+.blessing-intro {
+    max-width: 450px;
+    margin: 0 auto;
+
+    font-size: 13px;
+    line-height: 2;
+
+    color: rgba(255, 241, 220, 0.8);
+}
+
+/* =================================
+   BACKGROUND GLOW
+================================= */
+
+.blessing-glow {
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: rgba(218, 165, 78, 0.12);
+
+    filter: blur(90px);
+    pointer-events: none;
+}
+
+/* =================================
+   MAGICAL STARS
+================================= */
+
+.blessing-stars {
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+.blessing-star {
+    position: absolute;
+
+    color: var(--light-gold);
+
+    animation: starTwinkle 3s ease-in-out infinite;
+}
+
+/* =================================
+   BUTTERFLIES
+================================= */
+
+.butterflies-container {
+    position: absolute;
+    inset: 0;
+
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.magic-butterfly {
+    position: absolute;
+
+    color: #f5d58b;
+    font-size: 25px;
+
+    text-shadow: 0 0 15px #d6ad63;
+
+    animation: butterflyFloat 9s ease-in-out infinite;
+}
+
+/* =================================
+   INTERACTIVE HEART
+================================= */
+
+.blessing-heart-stage {
+    position: relative;
+
+    width: 180px;
+    height: 180px;
+
+    margin: 30px auto 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.heart-aura {
+    position: absolute;
+
+    width: 130px;
+    height: 130px;
+
+    border-radius: 50%;
+
+    background: rgba(220, 171, 88, 0.2);
+
+    filter: blur(35px);
+
+    animation: auraPulse 3s infinite;
+}
+
+.blessing-heart-button {
+    position: relative;
+    z-index: 2;
+
+    width: 105px;
+    height: 105px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--light-gold);
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #f1d38d,
+        #b77a39,
+        #e8bd75
+    );
+
+    box-shadow:
+        0 0 20px rgba(247, 223, 156, 0.4),
+        0 0 55px rgba(214, 173, 99, 0.25);
+
+    cursor: pointer;
+
+    animation: blessingHeartbeat 2s infinite;
+
+    transition: transform 0.3s ease;
+}
+
+.blessing-heart-button:hover {
+    transform: scale(1.12);
+}
+
+.blessing-heart-icon {
+    color: #71172e;
+    font-size: 57px;
+
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* =================================
+   INSTRUCTION AND COUNTER
+================================= */
+
+.blessing-instruction {
+    color: var(--light-gold);
+
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    margin-top: 10px;
+
+    animation: instructionGlow 2s infinite;
+}
+
+.blessing-counter {
+    margin-top: 25px;
+
+    color: var(--gold);
+
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* =================================
+   BLESSING CARD
+================================= */
+
+.blessing-card {
+    max-width: 500px;
+
+    margin: 25px auto;
+    padding: 25px 20px;
+
+    border: 1px solid rgba(214, 173, 99, 0.6);
+    border-radius: 15px;
+
+    background: rgba(65, 20, 34, 0.8);
+
+    box-shadow:
+        0 0 30px rgba(214, 173, 99, 0.12);
+
+    animation: blessingReveal 0.8s ease both;
+}
+
+.blessing-card-star {
+    color: var(--gold);
+    font-size: 23px;
+}
+
+.blessing-number {
+    margin: 12px 0;
+
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.blessing-text {
+    font-family: 'Cormorant Garamond', serif;
+
+    color: var(--cream);
+
+    font-size: 25px;
+    line-height: 1.6;
+}
+
+/* =================================
+   FINAL BLESSING
+================================= */
+
+.final-blessing {
+    max-width: 550px;
+
+    margin: 30px auto 0;
+    padding: 30px 24px;
+
+    border: 1px solid var(--gold);
+    border-radius: 18px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(85, 25, 44, 0.95),
+        rgba(37, 9, 19, 0.95)
+    );
+
+    box-shadow:
+        0 0 35px rgba(214, 173, 99, 0.2);
+
+    animation: blessingReveal 1.2s ease both;
+}
+
+.final-blessing-heart {
+    font-size: 50px;
+    color: #edb1b6;
+
+    animation: heartbeat 2s infinite;
+}
+
+.final-blessing-label {
+    margin: 15px 0;
+
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.final-blessing h3 {
+    font-family: 'Great Vibes', cursive;
+
+    font-size: 45px;
+    font-weight: 400;
+
+    color: var(--light-gold);
+
+    margin: 15px 0;
+}
+
+.final-blessing-message {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 19px;
+    line-height: 1.8;
+
+    color: var(--cream);
+}
+
+.final-blessing-signature {
+    margin: 20px 0;
+
+    font-family: 'Great Vibes', cursive;
+    font-size: 28px;
+
+    color: var(--light-gold);
+}
+
+.final-blessing .gift-button {
+    margin-top: 15px;
+}
+
+
+
+/* =================================
+   GIFT 4 - MEMORY GALLERY
+================================= */
+
+.memory-content {
+    width: 100%;
+    max-width: 750px;
+    margin: auto;
+    padding: 55px 20px;
+    text-align: center;
+    animation: welcomeEntrance 1s ease both;
+}
+
+.memory-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 8vw, 75px);
+    font-weight: 500;
+    color: var(--cream);
+    margin: 25px 0 10px;
+}
+
+.memory-heading span {
+    display: block;
+    font-family: 'Great Vibes', cursive;
+    color: var(--gold);
+    font-size: 1.15em;
+}
+
+.memory-intro {
+    max-width: 450px;
+    margin: 0 auto 25px;
+    color: rgba(255,241,220,0.8);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* Album */
+
+.memory-album {
+    max-width: 480px;
+    margin: auto;
+    padding: 20px;
+
+    border: 1px solid rgba(214,173,99,0.55);
+    border-radius: 15px;
+
+    background: linear-gradient(
+        145deg,
+        #4a1728,
+        #260b16
+    );
+
+    box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+}
+
+.album-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    color: var(--gold);
+}
+
+.album-top p {
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+/* Photo frame */
+
+.memory-frame {
+    margin-top: 20px;
+    padding: 12px;
+
+    background: #ead9b9;
+    border: 1px solid #c59b50;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+
+    animation: messageReveal 0.8s ease both;
+}
+
+.memory-photo-wrapper {
+    height: 430px;
+    overflow: hidden;
+    background: #32101e;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.memory-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.5s ease;
+}
+
+.memory-photo.rotate-photo {
+    width: 72%;
+    height: 130%;
+    transform: rotate(90deg);
+}
+
+.photo-caption {
+    padding: 17px 8px 10px;
+    color: #491b2a;
+}
+
+.photo-number {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #9a713d;
+}
+
+.photo-caption h3 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 34px;
+    font-weight: 400;
+    margin: 10px 0;
+}
+
+.photo-caption p:last-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+/* Progress dots */
+
+.memory-progress {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.memory-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(214,173,99,0.3);
+}
+
+.memory-dot.active {
+    background: var(--gold);
+    box-shadow: 0 0 12px var(--gold);
+}
+
+.memory-next-button {
+    margin-top: 5px;
+}
+
+/* Finale countdown */
+
+.memory-finale {
+    max-width: 500px;
+    margin: 30px auto 0;
+    padding: 30px 20px;
+
+    border: 1px solid var(--gold);
+    border-radius: 16px;
+
+    background: rgba(65,20,34,0.9);
+
+    animation: blessingReveal 1s ease both;
+}
+
+.finale-star {
+    font-size: 35px;
+    color: var(--gold);
+}
+
+.finale-label {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin: 15px 0;
+}
+
+.memory-finale h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: var(--cream);
+    margin-bottom: 15px;
+}
+
+.memory-finale > p:not(.finale-label) {
+    color: rgba(255,241,220,0.8);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.countdown-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 75px;
+    color: var(--gold);
+    margin: 15px;
+    text-shadow: 0 0 25px rgba(214,173,99,0.5);
+}
+
+.memory-finale .gift-button {
+    margin-top: 15px;
+}
+
+
+
+/* =================================
+   GIFT 5 - GRAND FINALE
+================================= */
+
+.grand-finale-screen {
+    position: relative;
+    isolation: isolate;
+
+    min-height: 100vh;
+    width: 100%;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #451326,
+            #1a070e 75%
+        );
+
+    text-align: center;
+}
+
+/* Background glow */
+
+.finale-background-glow {
+    position: absolute;
+    z-index: -1;
+
+    width: 350px;
+    height: 350px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: rgba(214,173,99,0.2);
+
+    filter: blur(100px);
+}
+
+/* Opening */
+
+.finale-opening {
+    width: 100%;
+    max-width: 650px;
+
+    padding: 80px 20px;
+
+    animation: welcomeEntrance 1.5s ease both;
+}
+
+.finale-opening-heart {
+    font-size: 95px;
+    color: #e8a0a9;
+
+    text-shadow:
+        0 0 20px #e8a0a9,
+        0 0 60px #b94a64;
+
+    animation: heartbeat 2s infinite;
+}
+
+.finale-eyebrow {
+    color: var(--gold);
+
+    font-size: 10px;
+    letter-spacing: 4px;
+
+    margin: 25px 0;
+}
+
+.finale-opening h2 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(42px, 8vw, 72px);
+    font-weight: 500;
+
+    color: var(--cream);
+}
+
+.finale-opening h2 span {
+    display: block;
+
+    font-family: 'Great Vibes', cursive;
+
+    color: var(--gold);
+    font-size: 1.2em;
+}
+
+.finale-opening-text {
+    color: rgba(255,241,220,0.8);
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+
+    margin: 25px 0 35px;
+}
+
+/* Final memory */
+
+.final-memory {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 850px;
+
+    padding: 65px 20px;
+
+    animation: grandReveal 2s ease both;
+}
+
+.final-photo-label {
+    color: var(--gold);
+
+    font-size: 10px;
+    letter-spacing: 4px;
+
+    margin-bottom: 15px;
+}
+
+.final-title {
+    font-family: 'Cormorant Garamond', serif;
+
+    color: var(--cream);
+    font-weight: 500;
+
+    font-size: clamp(42px, 7vw, 65px);
+
+    margin-bottom: 30px;
+}
+
+/* Golden photo frame */
+
+.grand-photo-frame {
+    position: relative;
+
+    width: min(100%, 390px);
+
+    margin: 0 auto;
+
+    padding: 13px;
+
+    background: linear-gradient(
+        135deg,
+        #8d642e,
+        #ffe7a5,
+        #b98b45,
+        #fff0bd,
+        #8d642e
+    );
+
+    border: 2px solid #f5d99b;
+
+    box-shadow:
+        0 0 25px rgba(247,223,156,0.35),
+        0 0 70px rgba(214,173,99,0.2),
+        0 25px 55px rgba(0,0,0,0.5);
+}
+
+.grand-photo-inner {
+    width: 100%;
+
+    overflow: hidden;
+
+    background: #1a070e;
+
+    border: 4px solid #421326;
+}
+
+.grand-photo-inner img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    max-height: 620px;
+
+    object-fit: contain;
+}
+
+/* Frame decorations */
+
+.frame-decoration {
+    position: absolute;
+    z-index: 3;
+
+    color: #fff0bd;
+
+    font-size: 25px;
+
+    text-shadow: 0 0 12px var(--gold);
+}
+
+.top-left-frame {
+    top: -12px;
+    left: -12px;
+}
+
+.top-right-frame {
+    top: -12px;
+    right: -12px;
+}
+
+.bottom-left-frame {
+    bottom: -12px;
+    left: -12px;
+}
+
+.bottom-right-frame {
+    bottom: -12px;
+    right: -12px;
+}
+
+/* Names */
+
+.final-couple-names {
+    font-family: 'Great Vibes', cursive;
+
+    color: var(--light-gold);
+
+    font-size: clamp(40px, 7vw, 55px);
+
+    font-weight: 400;
+
+    margin: 30px 0;
+}
+
+.final-couple-names span {
+    color: #e8a0a9;
+}
+
+/* Final message card */
+
+.final-message-card {
+    max-width: 600px;
+
+    margin: 25px auto;
+
+    padding: 35px 25px;
+
+    border: 1px solid rgba(214,173,99,0.55);
+
+    border-radius: 18px;
+
+    background: rgba(62,17,34,0.8);
+
+    box-shadow: 0 0 40px rgba(214,173,99,0.12);
+}
+
+.final-message-heart {
+    font-size: 40px;
+
+    color: #e8a0a9;
+
+    animation: heartbeat 2s infinite;
+}
+
+.final-message-heading {
+    color: var(--gold);
+
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    margin: 18px 0;
+}
+
+.final-message-text {
+    font-family: 'Cormorant Garamond', serif;
+
+    color: var(--cream);
+
+    font-size: 20px;
+    line-height: 1.85;
+}
+
+.final-message-divider {
+    color: var(--gold);
+    font-size: 25px;
+
+    margin: 25px 0;
+}
+
+.anniversary-wish {
+    font-family: 'Great Vibes', cursive;
+
+    color: var(--light-gold);
+
+    font-size: 48px;
+    font-weight: 400;
+
+    margin: 15px 0;
+}
+
+.final-signature {
+    font-family: 'Cormorant Garamond', serif;
+
+    color: rgba(255,241,220,0.8);
+
+    font-size: 19px;
+    font-style: italic;
+}
+
+/* Music button */
+
+.music-toggle {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 12px 22px;
+
+    margin: 20px 0;
+
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+
+    background: rgba(214,173,99,0.12);
+
+    color: var(--light-gold);
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.music-toggle:hover {
+    background: rgba(214,173,99,0.25);
+    transform: translateY(-3px);
+}
+
+.final-footer {
+    color: rgba(247,223,156,0.6);
+
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    margin-top: 20px;
+}

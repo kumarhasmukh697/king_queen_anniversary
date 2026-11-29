@@ -1,0 +1,450 @@
+
+/* =================================
+   HEARTBEAT
+================================= */
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.15);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.12);
+    }
+
+    60% {
+        transform: scale(1);
+    }
+}
+
+/* =================================
+   GLOW EFFECT
+================================= */
+
+@keyframes glowPulse {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+/* =================================
+   FLOATING ROSE PETALS
+================================= */
+
+.petal {
+    position: fixed;
+    top: -50px;
+
+    z-index: 1;
+    pointer-events: none;
+
+    color: #e9a0a9;
+    opacity: 0.65;
+
+    animation: fallingPetal linear infinite;
+}
+
+@keyframes fallingPetal {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    85% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* =================================
+   WELCOME ENTRANCE
+================================= */
+
+.welcome-content {
+    animation: welcomeEntrance 1.5s ease both;
+}
+
+@keyframes welcomeEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   SCREEN TRANSITION
+================================= */
+
+.welcome-screen.fade-out {
+    opacity: 0;
+    transform: scale(0.94);
+    pointer-events: none;
+}
+
+
+
+
+/* =================================
+   GIFT FLOATING ANIMATION
+================================= */
+
+@keyframes giftFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* =================================
+   INSTRUCTION GLOW
+================================= */
+
+@keyframes instructionGlow {
+    0%, 100% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+        text-shadow: 0 0 12px var(--gold);
+    }
+}
+
+/* =================================
+   MESSAGE REVEAL
+================================= */
+
+@keyframes messageReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =================================
+   CONFETTI
+================================= */
+
+.confetti-piece {
+    position: fixed;
+    z-index: 10;
+
+    width: 8px;
+    height: 12px;
+
+    top: 45%;
+    left: 50%;
+
+    pointer-events: none;
+
+    animation: confettiBurst 1.8s ease-out forwards;
+}
+
+@keyframes confettiBurst {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(var(--move-x), var(--move-y))
+            rotate(720deg);
+    }
+}
+
+/* =================================
+   SCREEN ENTRANCE
+================================= */
+
+.gift-screen:not(.hidden) {
+    animation: welcomeEntrance 1s ease both;
+}
+
+
+
+
+/* =================================
+   ENVELOPE FLOATING
+================================= */
+
+@keyframes envelopeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+/* =================================
+   ENVELOPE OPENING
+================================= */
+
+.envelope:not(.opened) {
+    animation: envelopeFloat 3s ease-in-out infinite;
+}
+
+.envelope.opened {
+    animation: none;
+}
+
+/* =================================
+   LETTER APPEARANCE
+================================= */
+
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+/* =================================
+   GIFT 3 - MAGICAL ANIMATIONS
+================================= */
+
+@keyframes starTwinkle {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.7) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.3) rotate(45deg);
+    }
+}
+
+/* Butterfly movement */
+
+@keyframes butterflyFloat {
+    0% {
+        transform: translate(0, 0) rotate(-10deg);
+    }
+
+    25% {
+        transform: translate(35px, -45px) rotate(15deg);
+    }
+
+    50% {
+        transform: translate(-20px, -85px) rotate(-15deg);
+    }
+
+    75% {
+        transform: translate(45px, -35px) rotate(10deg);
+    }
+
+    100% {
+        transform: translate(0, 0) rotate(-10deg);
+    }
+}
+
+/* Heart aura */
+
+@keyframes auraPulse {
+    0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.85);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.25);
+    }
+}
+
+/* Magical heart */
+
+@keyframes blessingHeartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.12);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.09);
+    }
+
+    60% {
+        transform: scale(1);
+    }
+}
+
+/* Blessing reveal */
+
+@keyframes blessingReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+
+
+
+/* =================================
+   GRAND FINALE ANIMATIONS
+================================= */
+
+@keyframes grandReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(40px) scale(0.92);
+        filter: blur(8px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* Golden floating particles */
+
+.finale-particle {
+    position: absolute;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: #f7df9c;
+
+    box-shadow: 0 0 12px #e6b65f;
+
+    pointer-events: none;
+
+    animation: finaleParticleFloat linear infinite;
+}
+
+@keyframes finaleParticleFloat {
+    0% {
+        transform: translateY(30px) scale(0.4);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-100vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* Falling rose petals */
+
+.finale-petal {
+    position: absolute;
+    top: -30px;
+
+    color: #e9a0a9;
+
+    pointer-events: none;
+
+    animation: finalePetalFall linear forwards;
+}
+
+@keyframes finalePetalFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Heart reveal glow */
+
+.final-memory .grand-photo-frame {
+    animation: photoGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes photoGlow {
+    from {
+        box-shadow:
+            0 0 20px rgba(247,223,156,0.2),
+            0 20px 45px rgba(0,0,0,0.4);
+    }
+
+    to {
+        box-shadow:
+            0 0 45px rgba(247,223,156,0.65),
+            0 0 90px rgba(214,173,99,0.25),
+            0 20px 45px rgba(0,0,0,0.4);
+    }
+}

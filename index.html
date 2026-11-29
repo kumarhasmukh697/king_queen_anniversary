@@ -1,0 +1,873 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#21080f">
+
+    <title>A Journey of Love | Anniversary Surprise</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+</head>
+
+<body>
+
+    <!-- =================================
+         BACKGROUND DECORATIONS
+    ================================== -->
+
+    <div class="background-glow"></div>
+
+    <div class="petals-container" id="petalsContainer"></div>
+
+    <canvas id="particleCanvas"></canvas>
+
+
+    <!-- =================================
+         WELCOME SCREEN
+    ================================== -->
+
+    <main class="welcome-screen" id="welcomeScreen">
+
+        <div class="corner-decoration top-left">✦</div>
+        <div class="corner-decoration top-right">✦</div>
+        <div class="corner-decoration bottom-left">✦</div>
+        <div class="corner-decoration bottom-right">✦</div>
+
+        <div class="welcome-content">
+
+            <div class="top-label">
+                <span class="line"></span>
+                <span>A CELEBRATION OF LOVE</span>
+                <span class="line"></span>
+            </div>
+
+            <!-- Animated Heart -->
+
+            <div class="heart-wrapper">
+
+                <div class="heart-glow"></div>
+
+                <div class="heart">♥</div>
+
+            </div>
+
+            <p class="intro-text">
+                For two beautiful souls
+            </p>
+
+            <h1 class="main-title">
+                A Journey <br>
+                <span>of Love</span>
+            </h1>
+
+            <div class="golden-divider">
+
+                <span></span>
+
+                <div>❖</div>
+
+                <span></span>
+
+            </div>
+
+            <h2 class="couple-names">
+                Bhaiya <span>&</span> Bhabisa
+            </h2>
+
+            <p class="welcome-message">
+                Every love story is beautiful, but yours is
+                truly special. Today, we celebrate the bond,
+                the smiles, and the beautiful journey you
+                share together.
+            </p>
+
+            <p class="special-message">
+                A little surprise has been created just for you...
+            </p>
+
+            <button class="gift-button" id="startButton">
+
+                <span>Unwrap Your Surprise</span>
+
+                <span class="button-heart">♥</span>
+
+            </button>
+
+            <p class="bottom-note">
+                MADE WITH LOVE, JUST FOR YOU
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- =================================
+         GIFT 1 - THE SURPRISE BOX
+    ================================== -->
+
+    <section class="gift-screen hidden" id="giftScreen">
+
+        <div class="gift-content">
+
+            <div class="top-label">
+                <span class="line"></span>
+                A LITTLE SURPRISE FOR YOU
+                <span class="line"></span>
+            </div>
+
+            <h2 class="gift-heading">
+                Your First Gift
+            </h2>
+
+            <p class="gift-description" id="giftDescription">
+                Every beautiful story deserves a beautiful surprise.
+                Are you ready to open yours?
+            </p>
+
+
+            <!-- Interactive Gift Box -->
+
+            <div class="gift-stage">
+
+                <div
+                    class="gift-box"
+                    id="giftBox"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Open your first anniversary gift">
+
+                    <!-- Gift Lid -->
+
+                    <div class="gift-lid" id="giftLid">
+
+                        <div class="lid-ribbon"></div>
+
+                        <div class="gift-bow">
+
+                            <span></span>
+                            <span></span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Gift Body -->
+
+                    <div class="gift-body">
+
+                        <div class="box-ribbon"></div>
+
+                        <div class="box-front-decoration">
+                            ♥
+                        </div>
+
+                    </div>
+
+
+                    <!-- Gift Shadow -->
+
+                    <div class="gift-shadow"></div>
+
+                </div>
+
+            </div>
+
+
+            <p class="click-instruction" id="clickInstruction">
+                ✨ Tap the gift box to unwrap your happiness ✨
+            </p>
+
+
+            <!-- Gift 1 Revealed Message -->
+
+            <div class="revealed-message hidden" id="revealedMessage">
+
+                <div class="message-heart">
+                    ♥
+                </div>
+
+                <p class="message-label">
+                    A MESSAGE FROM THE HEART
+                </p>
+
+                <h3>
+                    Dear Bhaiya & Bhabisa,
+                </h3>
+
+                <p class="message-body">
+
+                    Some people come into our lives and make
+                    everything a little more beautiful.
+
+                    <br><br>
+
+                    Your togetherness reminds us that love is
+                    not just about finding the right person,
+                    but about creating a beautiful world
+                    together.
+
+                    <br><br>
+
+                    May your home always be filled with laughter,
+                    your hearts with understanding, and your
+                    journey with countless reasons to smile.
+
+                    <br><br>
+
+                    May God bless your beautiful bond with
+                    endless love, happiness and togetherness.
+
+                </p>
+
+                <div class="message-divider">
+                    ❖
+                </div>
+
+                <p class="message-ending">
+                    With lots of love and warm wishes ❤️
+                </p>
+
+                <button
+                    class="gift-button continue-button"
+                    id="continueButton">
+
+                    Unlock Your Next Gift
+
+                    <span>♥</span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         GIFT 2 - A LETTER FROM THE HEART
+    ================================== -->
+
+    <section class="gift-screen hidden" id="gift2Screen">
+
+        <div class="letter-content">
+
+            <div class="top-label">
+                <span class="line"></span>
+                A MESSAGE WRITTEN WITH LOVE
+                <span class="line"></span>
+            </div>
+
+            <h2 class="gift-heading">
+                A Letter for You
+            </h2>
+
+            <p class="gift-description">
+                Some feelings are too beautiful to be expressed
+                in ordinary words...
+            </p>
+
+
+            <!-- Envelope -->
+
+            <div class="envelope-stage" id="envelopeStage">
+
+                <div class="envelope" id="envelope">
+
+                    <!-- Envelope Back -->
+
+                    <div class="envelope-back"></div>
+
+
+                    <!-- Letter Inside Envelope -->
+
+                    <div class="letter-paper" id="letterPaper">
+
+                        <div class="letter-paper-decoration">
+                            ❖
+                        </div>
+
+                        <p>
+                            A little note for two beautiful souls...
+                        </p>
+
+                    </div>
+
+
+                    <!-- Envelope Front -->
+
+                    <div class="envelope-front"></div>
+
+
+                    <!-- Envelope Flap -->
+
+                    <div
+                        class="envelope-flap"
+                        id="envelopeFlap">
+                    </div>
+
+
+                    <!-- Golden Wax Seal -->
+
+                    <button
+                        class="wax-seal"
+                        id="waxSeal"
+                        aria-label="Open the love letter"
+                        type="button">
+
+                        ♥
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <p class="letter-instruction" id="letterInstruction">
+                ✨ Click the golden seal to open your letter ✨
+            </p>
+
+
+            <!-- Actual Love Letter -->
+
+            <div class="love-letter hidden" id="loveLetter">
+
+                <div class="letter-border">
+
+                    <div class="letter-top-decoration">
+                        ✦ ❖ ✦
+                    </div>
+
+                    <p class="letter-small-title">
+                        A LETTER FROM THE HEART
+                    </p>
+
+                    <h3>
+                        Dear Bhaiya & Bhabisa,
+                    </h3>
+
+                    <!-- JavaScript Typewriter Message -->
+
+                    <div
+                        class="typed-message"
+                        id="typedMessage">
+                    </div>
+
+
+                    <!-- Signature -->
+
+                    <p
+                        class="letter-signature hidden"
+                        id="letterSignature">
+
+                        Forever wishing you happiness,
+
+                        <br>
+
+                        With lots of love ❤️
+
+                    </p>
+
+                    <div class="letter-bottom-decoration">
+                        ❦
+                    </div>
+
+                </div>
+
+
+                <!-- Continue Button -->
+
+                <button
+                    class="gift-button letter-continue hidden"
+                    id="letterContinueButton"
+                    type="button">
+
+                    Discover Your Next Surprise
+
+                    <span>♥</span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         GIFT 3 - PLACEHOLDER
+    ================================== -->
+
+   
+<!-- =================================
+     GIFT 3 - A THOUSAND BLESSINGS
+================================= -->
+
+<section class="gift-screen hidden" id="gift3Placeholder">
+
+    <div class="blessing-background">
+
+        <!-- Magical Decorations -->
+
+        <div class="blessing-stars" id="blessingStars"></div>
+
+        <div class="butterflies-container" id="butterfliesContainer"></div>
+
+        <div class="blessing-glow"></div>
+
+        <div class="blessing-content">
+
+            <div class="top-label">
+                <span class="line"></span>
+                A LITTLE HEAVENLY SURPRISE
+                <span class="line"></span>
+            </div>
+
+            <h2 class="blessing-heading">
+                A Thousand
+                <span>Blessings</span>
+            </h2>
+
+            <p class="blessing-intro">
+                Some of life's most beautiful gifts
+                are the blessings we receive from above.
+            </p>
+
+            <!-- Glowing Interactive Heart -->
+
+            <div class="blessing-heart-stage">
+
+                <div class="heart-aura"></div>
+
+                <button
+                    type="button"
+                    class="blessing-heart-button"
+                    id="blessingHeartButton"
+                    aria-label="Reveal your next blessing">
+
+                    <span class="blessing-heart-icon">♥</span>
+
+                </button>
+
+            </div>
+
+            <p class="blessing-instruction" id="blessingInstruction">
+                ✨ Touch the glowing heart to receive a blessing ✨
+            </p>
+
+            <!-- Blessing Counter -->
+
+            <div class="blessing-counter" id="blessingCounter">
+                BLESSINGS DISCOVERED: 0 / 4
+            </div>
+
+            <!-- Individual Blessing -->
+
+            <div class="blessing-card hidden" id="blessingCard">
+
+                <div class="blessing-card-star">✦</div>
+
+                <p class="blessing-number" id="blessingNumber">
+                    BLESSING 1
+                </p>
+
+                <p class="blessing-text" id="blessingText"></p>
+
+                <div class="blessing-card-star">❖</div>
+
+            </div>
+
+            <!-- Final Blessing -->
+
+            <div class="final-blessing hidden" id="finalBlessing">
+
+                <div class="final-blessing-heart">♥</div>
+
+                <p class="final-blessing-label">
+                    A SPECIAL BLESSING FOR YOU BOTH
+                </p>
+
+                <h3>
+                    A Gift from God
+                </h3>
+
+                <p class="final-blessing-message">
+
+                    Some blessings are not asked for;
+                    they are gifted by God.
+
+                    <br><br>
+
+                    And you both are one of life's
+                    most beautiful blessings.
+
+                    <br><br>
+
+                    May God always hold your hands together,
+                    guide your journey, and fill every chapter
+                    of your life with love, peace and happiness.
+
+                </p>
+
+                <p class="final-blessing-signature">
+                    Stay blessed, always! ❤️
+                </p>
+
+                <button
+                    class="gift-button"
+                    id="gift4Button"
+                    type="button">
+
+                    Unlock Your Fourth Gift
+
+                    <span>♥</span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     GIFT 4 PLACEHOLDER
+================================= -->
+
+
+<!-- =================================
+     GIFT 4 - A BEAUTIFUL JOURNEY
+================================= -->
+
+<section class="gift-screen hidden" id="gift4Placeholder">
+
+    <div class="memory-content">
+
+        <div class="top-label">
+            <span class="line"></span>
+            OUR BEAUTIFUL MEMORIES
+            <span class="line"></span>
+        </div>
+
+        <h2 class="memory-heading">
+            A Beautiful
+            <span>Journey</span>
+        </h2>
+
+        <p class="memory-intro">
+            Every photograph holds a memory,
+            and every memory tells a beautiful story.
+        </p>
+
+        <!-- Photo Album -->
+
+        <div class="memory-album">
+
+            <div class="album-top">
+                <span>♥</span>
+                <p>OUR STORY</p>
+                <span>♥</span>
+            </div>
+
+            <div class="memory-frame" id="memoryFrame">
+
+                <div class="memory-photo-wrapper">
+
+                    <img
+                        src="assets/images/memory-1.jpg"
+                        alt="A beautiful wedding memory"
+                        class="memory-photo"
+                        id="memoryPhoto">
+
+                </div>
+
+                <div class="photo-caption">
+
+                    <p class="photo-number" id="photoNumber">
+                        MEMORY 01
+                    </p>
+
+                    <h3 id="photoTitle">
+                        A Beautiful Beginning
+                    </h3>
+
+                    <p id="photoDescription">
+                        Every unforgettable story begins
+                        with a beautiful moment.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Gallery Progress -->
+
+            <div class="memory-progress" id="memoryProgress">
+
+                <span class="memory-dot active"></span>
+                <span class="memory-dot"></span>
+                <span class="memory-dot"></span>
+
+            </div>
+
+            <!-- Navigation -->
+
+            <button
+                class="gift-button memory-next-button"
+                id="memoryNextButton">
+
+                Next Memory
+
+                <span>♥</span>
+
+            </button>
+
+        </div>
+
+
+        <!-- Final Countdown -->
+
+        <div class="memory-finale hidden" id="memoryFinale">
+
+            <div class="finale-star">✦</div>
+
+            <p class="finale-label">
+                THREE BEAUTIFUL MEMORIES
+            </p>
+
+            <h3>
+                But the Best Is Yet to Come...
+            </h3>
+
+            <p>
+                We have saved one very special surprise
+                just for the two of you.
+            </p>
+
+            <div class="countdown-number" id="countdownNumber">
+                3
+            </div>
+
+            <button
+                class="gift-button hidden"
+                id="grandFinaleButton">
+
+                Reveal Your Biggest Gift
+
+                <span>♥</span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     GIFT 5 - GRAND FINALE PLACEHOLDER
+================================= -->
+
+<!-- =================================
+     GIFT 5 - THE GRAND FINALE
+================================= -->
+
+<section class="gift-screen hidden" id="gift5Placeholder">
+
+    <div class="grand-finale-screen" id="grandFinaleScreen">
+
+        <!-- Magical Background -->
+
+        <div class="finale-background-glow"></div>
+
+        <div class="finale-particles" id="finaleParticles"></div>
+
+        <div class="finale-petals" id="finalePetals"></div>
+
+        <!-- Opening Message -->
+
+        <div class="finale-opening" id="finaleOpening">
+
+            <div class="finale-opening-heart">♥</div>
+
+            <p class="finale-eyebrow">
+                THE MOMENT WE HAVE BEEN WAITING FOR
+            </p>
+
+            <h2>
+                The Greatest Gift
+                <span>From God</span>
+            </h2>
+
+            <p class="finale-opening-text">
+                We have saved something very special
+                for the two of you...
+            </p>
+
+            <button
+                class="gift-button"
+                id="revealFinalPhotoButton">
+
+                Reveal Your Special Gift
+
+                <span>♥</span>
+
+            </button>
+
+        </div>
+
+
+        <!-- Final Photograph Reveal -->
+
+        <div class="final-memory hidden" id="finalMemory">
+
+            <p class="final-photo-label">
+                A BEAUTIFUL GIFT FROM ABOVE
+            </p>
+
+            <h2 class="final-title">
+                Made for Each Other
+            </h2>
+
+            <!-- Golden Photo Frame -->
+
+            <div class="grand-photo-frame">
+
+                <div class="grand-photo-inner">
+
+                    <img
+                        src="assets/images/grand-finale.jpg"
+                        alt="Bhaiya and Bhabisa's beautiful wedding photograph"
+                        id="grandFinalePhoto">
+
+                </div>
+
+                <div class="frame-decoration top-left-frame">✦</div>
+                <div class="frame-decoration top-right-frame">✦</div>
+                <div class="frame-decoration bottom-left-frame">✦</div>
+                <div class="frame-decoration bottom-right-frame">✦</div>
+
+            </div>
+
+            <!-- Couple Names -->
+
+            <h3 class="final-couple-names">
+                Bhaiya <span>&</span> Bhabisa
+            </h3>
+
+            <!-- Emotional Message -->
+
+            <div class="final-message-card">
+
+                <div class="final-message-heart">♥</div>
+
+                <p class="final-message-heading">
+                    THE GREATEST GIFT IS EACH OTHER
+                </p>
+
+                <p class="final-message-text">
+
+                    The greatest gift God has given you
+                    is not something you can hold in your hands.
+
+                    <br><br>
+
+                    It is the person who holds your hand
+                    through every chapter of life.
+
+                    <br><br>
+
+                    Someone to laugh with, dream with,
+                    grow with, and stand beside through
+                    every season of life.
+
+                    <br><br>
+
+                    May your love remain as beautiful
+                    as the day your journey began.
+
+                    May your home always be filled with
+                    laughter, peace, blessings and happiness.
+
+                </p>
+
+                <div class="final-message-divider">❖</div>
+
+                <h3 class="anniversary-wish">
+                    Happy Anniversary!
+                </h3>
+
+                <p class="final-signature">
+                    With endless love and blessings ❤️
+                </p>
+
+            </div>
+
+            <!-- Music Control -->
+
+            <button
+                class="music-toggle"
+                id="musicToggle"
+                type="button"
+                aria-label="Toggle background music">
+
+                <span id="musicIcon">♫</span>
+
+                <span id="musicLabel">Play Music</span>
+
+            </button>
+
+            <p class="final-footer">
+                SOME LOVE STORIES ARE TRULY A BLESSING FROM HEAVEN
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Background Music -->
+
+<audio
+    id="anniversaryMusic"
+    src="assets/music/romantic-instrumental.mp3"
+    loop
+    preload="none">
+</audio>
+
+
+
+    <!-- =================================
+         JAVASCRIPT FILES
+    ================================== -->
+
+    <script src="js/animations.js"></script>
+
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
