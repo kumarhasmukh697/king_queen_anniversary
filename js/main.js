@@ -599,7 +599,7 @@ const gift5Placeholder =
 const memories = [
 
     {
-        image: "assets/images/memory-1.jpg",
+        image: "assets/images/memory-1.JPG",
         title: "A Beautiful Beginning",
         description:
             "Every unforgettable story begins with a beautiful moment.",
@@ -607,7 +607,7 @@ const memories = [
     },
 
     {
-        image: "assets/images/memory-2.jpg",
+        image: "assets/images/memory-2.JPG",
         title: "Together Through Everything",
         description:
             "Two hearts, one beautiful journey, and countless memories.",
@@ -615,7 +615,7 @@ const memories = [
     },
 
     {
-        image: "assets/images/memory-3.jpg",
+        image: "assets/images/memory-3.JPG",
         title: "Forever in Love",
         description:
             "The best memories are the ones made together.",
