@@ -62,20 +62,20 @@ const letterContinueButton =
 
 startButton.addEventListener("click", () => {
 
-    welcomeScreen.classList.add("fade-out");
+    // Start background music
+    const music = document.getElementById("anniversaryMusic");
 
-    setTimeout(() => {
+    if (music) {
+        music.volume = 0.5;
 
-        welcomeScreen.classList.add("hidden");
-
-        giftScreen.classList.remove("hidden");
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
+        music.play().catch(error => {
+            console.log("Music playback failed:", error);
         });
+    }
 
-    }, 800);
+    // Move to Gift 1
+    welcomeScreen.classList.add("hidden");
+    giftScreen.classList.remove("hidden");
 
 });
 
@@ -619,7 +619,7 @@ const memories = [
         title: "Forever in Love",
         description:
             "The best memories are the ones made together.",
-        orientation: "rotate"
+        orientation: "normal"
     }
 
 ];
